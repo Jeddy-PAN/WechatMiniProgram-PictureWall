@@ -1,0 +1,47 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:elif="{{works.length === 0}}" class="empty">
+    <view class="empty-title">还没有作品</view>
+    <view class="empty-desc">去“制作”页生成你的第一张照片墙吧</view>
+  </view>
+
+  <view wx:else class="works-list">
+    <view wx:for="{{works}}" wx:key="_id" class="work-item">
+      <image
+        class="work-image"
+        src="{{item.imageUrl}}"
+        mode="aspectFill"
+        data-url="{{item.imageUrl}}"
+        bindtap="onPreviewImage"
+      />
+      <view class="work-meta">
+        <view class="work-name">{{item.name || '未命名作品'}}</view>
+        <view class="work-date">{{item.displayDate}}</view>
+      </view>
+      <view class="work-actions">
+        <button class="btn-save" data-url="{{item.imageUrl}}" bindtap="onSaveImage">保存到相册</button>
+        <button class="btn-rename" data-id="{{item._id}}" data-name="{{item.name}}" bindtap="onEditName">改名</button>
+        <button class="btn-delete" data-id="{{item._id}}" data-fileid="{{item.imageFileId}}" bindtap="onDelete">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{renameVisible}}" class="rename-modal">
+    <view class="rename-mask" bindtap="onCancelRename"></view>
+    <view class="rename-content">
+      <view class="rename-title">修改作品名称</view>
+      <input
+        class="rename-input"
+        maxlength="30"
+        value="{{renameName}}"
+        placeholder="请输入作品名称"
+        bindinput="onRenameInput"
+      />
+      <view class="rename-actions">
+        <button class="rename-cancel" bindtap="onCancelRename">取消</button>
+        <button class="rename-confirm" bindtap="onConfirmRename">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

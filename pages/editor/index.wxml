@@ -1,0 +1,94 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">选择模板</view>
+    <scroll-view class="template-list" scroll-x>
+      <view
+        wx:for="{{templates}}"
+        wx:key="id"
+        class="template-item {{selectedTemplateId === item.id ? 'active' : ''}} {{item.disabled ? 'disabled' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectTemplate"
+      >
+        <view class="template-name">{{item.name}}</view>
+        <view wx:if="{{item.disabled}}" class="template-tip">即将开放</view>
+        <view wx:else class="template-tip">{{item.slotCount}} 张图</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">选择背景</view>
+    <view class="bg-list">
+      <view
+        wx:for="{{backgrounds}}"
+        wx:key="id"
+        class="bg-item {{selectedBackgroundId === item.id ? 'active' : ''}}"
+        style="background: {{item.value}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectBackground"
+      >
+        <text class="bg-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">上传照片</view>
+    <view class="image-grid">
+      <view
+        wx:for="{{imageSlots}}"
+        wx:key="id"
+        class="image-cell"
+        data-index="{{index}}"
+        bindtap="onChooseImage"
+      >
+        <image
+          wx:if="{{item.path}}"
+          src="{{item.path}}"
+          mode="aspectFill"
+          class="preview-image"
+          data-url="{{item.path}}"
+          catchtap="onPreviewImage"
+        />
+        <view wx:else class="upload-placeholder">
+          <text class="plus">+</text>
+          <text class="tip">添加照片</text>
+        </view>
+        <view
+          wx:if="{{item.path}}"
+          class="remove-btn"
+          data-index="{{index}}"
+          catchtap="onRemoveImage"
+        >×</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-wrap">
+    <button class="btn-primary" bindtap="onGenerate" disabled="{{exporting}}">
+      {{exporting ? '生成中...' : '生成照片墙'}}
+    </button>
+  </view>
+
+  <view wx:if="{{resultImage}}" class="result-modal">
+    <view class="mask" bindtap="onCloseResult"></view>
+    <view class="result-content">
+      <image src="{{resultImage}}" mode="widthFix" class="result-image" />
+      <view class="name-editor">
+        <view class="name-label">作品名称</view>
+        <input
+          class="name-input"
+          value="{{workName}}"
+          maxlength="30"
+          placeholder="请输入作品名称"
+          bindinput="onWorkNameInput"
+        />
+      </view>
+      <view class="result-actions">
+        <button class="btn-green" bindtap="onSaveToAlbum" loading="{{savingAlbum}}">保存到相册</button>
+        <button class="btn-outline" bindtap="onSaveWork" loading="{{savingWork}}">保存到我的作品</button>
+      </view>
+      <button class="btn-close" bindtap="onCloseResult">关闭</button>
+    </view>
+  </view>
+</view>

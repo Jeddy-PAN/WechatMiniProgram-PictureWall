@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/editor/index",
+    "pages/gallery/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "照片墙",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#888888",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/editor/index",
+        "text": "制作",
+        "iconPath": "images/tab-editor.png",
+        "selectedIconPath": "images/tab-editor-active.png"
+      },
+      {
+        "pagePath": "pages/gallery/index",
+        "text": "我的",
+        "iconPath": "images/tab-gallery.png",
+        "selectedIconPath": "images/tab-gallery-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
